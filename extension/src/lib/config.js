@@ -202,7 +202,7 @@ export function getActiveApiKey(config, providerOverride) {
 export function validateConfig(config) {
   const errors = [];
   if (!String(config?.mcpUrl ?? "").trim()) {
-    errors.push("Falta configurar la URL del servidor MCP (ej. https://mcp.infoal.com/mcp).");
+    errors.push("Falta configurar la URL del servidor MCP (ej. https://mcp.tudominio.com/mcp).");
   } else {
     try {
       normalizeMcpUrl(config.mcpUrl);
