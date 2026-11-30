@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configuración — Infoal MCP AI</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="brand">
+        <img src="../../icons/icon.svg" alt="Infoal MCP AI" class="logo">
+        <div>
+          <h1>Infoal MCP AI</h1>
+          <p class="subtitle">Configura el servidor MCP de tu empresa y tu proveedor de IA (Claude, Gemini u OpenAI).</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span id="configStatusBadge" class="badge badge-warn">Pendiente</span>
+      </div>
+    </header>
+
+    <form id="optionsForm" class="stack" novalidate>
+      <!-- SECCIÓN 1: SERVIDOR MCP -->
+      <section class="card">
+        <div class="card-head">
+          <h2>1. Servidor MCP (Conocimiento y Aprendizaje)</h2>
+          <span class="hint">Streamable HTTP (JSON-RPC 2.0)</span>
+        </div>
+
+        <div class="field">
+          <label for="mcpUrl">URL del endpoint MCP *</label>
+          <input id="mcpUrl" type="url" placeholder="https://mcp.infoal.com/mcp" required>
+          <small>Cada cliente puede apuntar a su propia URL MCP (ej. <code>https://mcp.infoal.com/mcp</code>).</small>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="mcpAuthType">Autenticación MCP</label>
+            <select id="mcpAuthType">
+              <option value="none">Sin autenticación</option>
+              <option value="bearer">Bearer Token (Authorization: Bearer ...)</option>
+              <option value="header">Cabecera HTTP personalizada</option>
+            </select>
+          </div>
+
+          <div class="field hidden" id="mcpHeaderNameGroup">
+            <label for="mcpAuthHeader">Nombre de la cabecera HTTP</label>
+            <input id="mcpAuthHeader" type="text" placeholder="X-API-Key">
+          </div>
+        </div>
+
+        <div class="field hidden" id="mcpTokenGroup">
+          <label for="mcpAuthToken">Token / API Key del MCP</label>
+          <div class="input-with-btn">
+            <input id="mcpAuthToken" type="password" placeholder="Introduce el token de acceso al MCP" autocomplete="off">
+            <button type="button" class="btn btn-ghost toggle-secret" data-target="mcpAuthToken">Ver</button>
+          </div>
+        </div>
+
+        <div class="row-actions">
+          <button type="button" id="testMcpBtn" class="btn btn-secondary">Probar conexión MCP</button>
+          <span id="mcpTestStatus" class="inline-status"></span>
+        </div>
+
+        <div id="mcpToolsBox" class="tools-box hidden">
+          <div class="tools-title">Herramientas MCP detectadas (<span id="mcpToolsCount">0</span>):</div>
+          <ul id="mcpToolsList" class="tools-list"></ul>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 2: PROVEEDOR Y MODELO DE IA -->
+      <section class="card">
+        <div class="card-head">
+          <h2>2. Proveedor y Modelo de IA</h2>
+          <span class="hint">Las claves se guardan por proveedor</span>
+        </div>
+
+        <div class="provider-tabs" role="radiogroup" aria-label="Proveedor de IA">
+          <label class="provider-option">
+            <input type="radio" name="provider" value="claude">
+            <span>Claude (Anthropic)</span>
+          </label>
+          <label class="provider-option">
+            <input type="radio" name="provider" value="gemini">
+            <span>Gemini (Google)</span>
+          </label>
+          <label class="provider-option">
+            <input type="radio" name="provider" value="openai">
+            <span>OpenAI (GPT)</span>
+          </label>
+        </div>
+
+        <div class="field">
+          <label for="apiKeyInput">API Key de <span id="activeProviderLabel">Claude</span> *</label>
+          <div class="input-with-btn">
+            <input id="apiKeyInput" type="password" placeholder="Pega aquí tu API Key" autocomplete="off">
+            <button type="button" class="btn btn-ghost toggle-secret" data-target="apiKeyInput">Ver</button>
+          </div>
+          <small>Se guarda localmente en Thunderbird. Puedes cambiar entre Claude, Gemini y OpenAI sin perder las claves guardadas.</small>
+        </div>
+
+        <div class="row-actions">
+          <button type="button" id="refreshModelsBtn" class="btn btn-secondary">Cargar modelos de la API</button>
+          <span id="modelsStatus" class="inline-status"></span>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="modelSelect">Modelo por defecto (cargado de la API)</label>
+            <select id="modelSelect"></select>
+          </div>
+
+          <div class="field">
+            <label for="customModel">Modelo personalizado (opcional)</label>
+            <input id="customModel" type="text" placeholder="Ej. gemini-2.5-flash o claude-sonnet-4-6">
+            <small>Si escribes un ID aquí, tendrá prioridad sobre el selector.</small>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="baseUrlInput">URL base personalizada de la API (opcional)</label>
+          <input id="baseUrlInput" type="url" placeholder="Déjalo vacío para usar el endpoint oficial">
+        </div>
+      </section>
+
+      <!-- SECCIÓN 3: COMPORTAMIENTO Y CONOCIMIENTO -->
+      <section class="card">
+        <div class="card-head">
+          <h2>3. Comportamiento y Aprendizaje en MCP</h2>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="replyType">Modo de respuesta predeterminado</label>
+            <select id="replyType">
+              <option value="replyToSender">Responder solo al remitente</option>
+              <option value="replyToAll">Responder a todos</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="maxToolRounds">Máximo de llamadas MCP por turno</label>
+            <input id="maxToolRounds" type="number" min="1" max="20" value="8">
+          </div>
+        </div>
+
+        <div class="checkbox-stack">
+          <label class="check-row">
+            <input id="includeThread" type="checkbox">
+            <span>Analizar todo el hilo del correo (mensajes anteriores y referencias), no solo el último mensaje</span>
+          </label>
+          <label class="check-row">
+            <input id="autoSaveEmailKnowledge" type="checkbox">
+            <span>Permitir guardar automáticamente en el MCP datos nuevos relevantes encontrados en los correos</span>
+          </label>
+          <label class="check-row">
+            <input id="autoSaveCorrections" type="checkbox">
+            <span>Marcar por defecto "Guardar corrección automáticamente en el MCP" al reescribir borradores</span>
+          </label>
+          <label class="check-row">
+            <input id="autoGenerateOnOpen" type="checkbox">
+            <span>Generar borrador automáticamente en 1 clic al pulsar "Responder con IA" en un correo</span>
+          </label>
+        </div>
+
+        <div class="field">
+          <label for="customInstructions">Instrucciones adicionales para el asistente (opcional)</label>
+          <textarea id="customInstructions" rows="3" placeholder="Ej. Usa un tono cercano y profesional en español de España. Trata de 'tú' salvo que el cliente escriba de 'usted'."></textarea>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 4: IMPORTAR / EXPORTAR -->
+      <section class="card">
+        <div class="card-head">
+          <h2>4. Compartir o respaldar configuración (JSON)</h2>
+          <span class="hint">Útil para desplegar en varios equipos</span>
+        </div>
+
+        <div class="row-actions wrap">
+          <label class="check-row compact">
+            <input id="includeKeysOnExport" type="checkbox">
+            <span>Incluir API Keys y tokens al exportar</span>
+          </label>
+          <button type="button" id="exportConfigBtn" class="btn btn-secondary">Exportar JSON</button>
+          <button type="button" id="importConfigBtn" class="btn btn-secondary">Importar JSON</button>
+          <input id="importFileInput" type="file" accept="application/json,.json" class="hidden">
+        </div>
+      </section>
+
+      <footer class="save-bar">
+        <div id="saveMessage" class="save-message" role="status" aria-live="polite"></div>
+        <button type="submit" id="saveBtn" class="btn btn-primary">Guardar configuración</button>
+      </footer>
+    </form>
+  </div>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>

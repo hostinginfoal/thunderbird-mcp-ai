@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Infoal MCP AI</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup">
+    <div class="head">
+      <div class="head-brand">
+        <img src="../../icons/icon.svg" alt="">
+        <span class="head-title">Infoal MCP AI</span>
+      </div>
+      <span id="statusPill" class="pill pill-warn">Comprobando...</span>
+    </div>
+
+    <div class="card">
+      <div class="meta-row">
+        <span class="meta-label">Servidor MCP:</span>
+        <span id="mcpUrlValue" class="meta-value">No configurado</span>
+      </div>
+      <div class="meta-row">
+        <span class="meta-label">Proveedor IA:</span>
+        <span id="providerValue" class="meta-value">—</span>
+      </div>
+      <div class="meta-row">
+        <span class="meta-label">Modelo activo:</span>
+        <span id="modelValue" class="meta-value">—</span>
+      </div>
+    </div>
+
+    <div id="validationWarning" class="status-box status-warn hidden"></div>
+    <div id="testResultBox" class="status-box hidden"></div>
+
+    <div class="actions">
+      <button type="button" id="testBtn" class="btn btn-secondary">Probar MCP</button>
+      <button type="button" id="optionsBtn" class="btn btn-primary">Configuración</button>
+    </div>
+
+    <p class="muted">
+      Abre cualquier correo y pulsa <strong>Responder con IA (MCP)</strong> en la barra del mensaje para generar un borrador, o usa <strong>Corregir / Reescribir</strong> al redactar.
+    </p>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

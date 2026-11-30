@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Responder con IA (MCP)</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup">
+    <div class="head">
+      <div class="head-brand">
+        <img src="../../icons/icon.svg" alt="">
+        <span class="head-title">Responder con IA (MCP)</span>
+      </div>
+      <button type="button" id="openOptionsBtn" class="icon-btn">Ajustes</button>
+    </div>
+
+    <div id="setupAlert" class="status-box status-warn hidden">
+      <span id="setupAlertText"></span>
+      <button type="button" id="goToSetupBtn" class="btn btn-primary">Configurar ahora</button>
+    </div>
+
+    <div id="mainContent" class="hidden">
+      <div class="card">
+        <div id="emailSubject" class="email-subject">—</div>
+        <div id="emailAuthor" class="email-author">—</div>
+      </div>
+
+      <div class="card">
+        <label for="modelSelect">Modelo (<span id="providerLabel">—</span>)</label>
+        <select id="modelSelect"></select>
+
+        <label for="replyTypeSelect">Tipo de respuesta</label>
+        <select id="replyTypeSelect">
+          <option value="replyToSender">Responder al remitente</option>
+          <option value="replyToAll">Responder a todos</option>
+        </select>
+
+        <label for="extraInstruction">Indicación adicional (opcional)</label>
+        <textarea id="extraInstruction" rows="3" placeholder="Ej. Dile que lo revisamos el lunes, o pídele sus datos de acceso."></textarea>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="generateBtn" class="btn btn-primary">Generar borrador con IA</button>
+      </div>
+    </div>
+
+    <div id="progressBox" class="status-box status-running hidden">
+      <div class="spinner-row">
+        <div class="spinner"></div>
+        <span id="progressStage">Iniciando...</span>
+      </div>
+      <ul id="progressMcpLog" class="mcp-log hidden"></ul>
+    </div>
+
+    <div id="doneBox" class="status-box status-ok hidden">
+      <strong id="doneText">Borrador generado y abierto en Thunderbird.</strong>
+      <details id="doneLogDetails" class="hidden">
+        <summary>Actividad MCP (<span id="doneLogCount">0</span> llamadas)</summary>
+        <ul id="doneMcpLog" class="mcp-log"></ul>
+      </details>
+    </div>
+
+    <div id="errorBox" class="status-box status-err hidden"></div>
+  </div>
+
+  <script type="module" src="reply.js"></script>
+</body>
+</html>

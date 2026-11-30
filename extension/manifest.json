@@ -1,0 +1,54 @@
+{
+  "manifest_version": 3,
+  "name": "Infoal MCP AI",
+  "version": "1.0.4",
+  "description": "Asistente de correo con IA (Claude, Gemini, OpenAI) conectado a tu servidor MCP para leer conocimiento, redactar respuestas y aprender de tus correcciones.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "infoal-mcp-ai@infoal.com",
+      "strict_min_version": "128.0",
+      "update_url": "https://hostinginfoal.github.io/thunderbird-mcp-ai/updates.json"
+    }
+  },
+  "permissions": [
+    "messagesRead",
+    "compose",
+    "storage",
+    "accountsRead",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "background": {
+    "scripts": ["src/background.js"],
+    "type": "module"
+  },
+  "options_ui": {
+    "page": "src/options/options.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "16": "icons/icon.svg",
+    "32": "icons/icon.svg",
+    "48": "icons/icon.svg",
+    "64": "icons/icon.svg",
+    "128": "icons/icon.svg"
+  },
+  "action": {
+    "default_popup": "src/popup/main.html",
+    "default_title": "Infoal MCP AI",
+    "default_icon": "icons/icon.svg"
+  },
+  "message_display_action": {
+    "default_popup": "src/popup/reply.html",
+    "default_title": "Responder con IA (MCP)",
+    "default_icon": "icons/icon.svg"
+  },
+  "compose_action": {
+    "default_popup": "src/popup/compose.html",
+    "default_title": "Corregir / Reescribir con IA (MCP)",
+    "default_icon": "icons/icon.svg"
+  }
+}

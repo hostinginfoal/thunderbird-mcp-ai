@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Corregir / Reescribir con IA (MCP)</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup">
+    <div class="head">
+      <div class="head-brand">
+        <img src="../../icons/icon.svg" alt="">
+        <span class="head-title">Corregir / Reescribir con IA</span>
+      </div>
+      <button type="button" id="openOptionsBtn" class="icon-btn">Ajustes</button>
+    </div>
+
+    <div id="setupAlert" class="status-box status-warn hidden">
+      <span id="setupAlertText"></span>
+      <button type="button" id="goToSetupBtn" class="btn btn-primary">Configurar ahora</button>
+    </div>
+
+    <div id="mainContent" class="hidden">
+      <div class="card">
+        <div id="composeSubject" class="email-subject">—</div>
+        <label for="modelSelect">Modelo (<span id="providerLabel">—</span>)</label>
+        <select id="modelSelect"></select>
+        <details id="sessionLogDetails" class="hidden">
+          <summary>Actividad MCP acumulada (<span id="sessionLogCount">0</span>)</summary>
+          <ul id="sessionMcpLog" class="mcp-log"></ul>
+        </details>
+      </div>
+
+      <div class="card">
+        <label for="correctionInput">¿Qué quieres corregir o cambiar?</label>
+        <textarea id="correctionInput" rows="4" placeholder="Ej. No damos soporte los sábados, dile que lo revisamos el lunes. Además, el precio actualizado es 120 €/mes."></textarea>
+
+        <div class="chips" aria-label="Sugerencias rápidas">
+          <button type="button" class="chip" data-text="Haz la respuesta más breve y directa.">Más breve</button>
+          <button type="button" class="chip" data-text="Usa un tono más formal y de usted.">Más formal</button>
+          <button type="button" class="chip" data-text="Usa un tono más cercano y amable.">Más cercano</button>
+          <button type="button" class="chip" data-text="Añade una lista clara con los próximos pasos.">Próximos pasos</button>
+        </div>
+
+        <label class="check-row">
+          <input id="saveToMcpCheck" type="checkbox" checked>
+          <span>Guardar esta corrección automáticamente en el MCP para futuras respuestas</span>
+        </label>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="reviseBtn" class="btn btn-primary">Corregir y reescribir borrador</button>
+      </div>
+    </div>
+
+    <div id="progressBox" class="status-box status-running hidden">
+      <div class="spinner-row">
+        <div class="spinner"></div>
+        <span id="progressStage">Procesando corrección...</span>
+      </div>
+      <ul id="progressMcpLog" class="mcp-log hidden"></ul>
+    </div>
+
+    <div id="doneBox" class="status-box status-ok hidden">
+      <strong id="doneText">Borrador actualizado en la ventana de redacción.</strong>
+      <div id="doneMcpSummary" class="muted"></div>
+    </div>
+
+    <div id="errorBox" class="status-box status-err hidden"></div>
+  </div>
+
+  <script type="module" src="compose.js"></script>
+</body>
+</html>
