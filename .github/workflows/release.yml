@@ -8,12 +8,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
-
-concurrency:
-  group: "pages"
-  cancel-in-progress: false
 
 jobs:
   build-and-release:
@@ -41,8 +35,8 @@ jobs:
           fi
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
 
-      - name: Build XPI, updates.json and Pages site
-        run: python tools/build_xpi.py --repo "${{ github.repository }}" --tag "${{ steps.meta.outputs.tag }}" --site-dir site
+      - name: Build XPI and updates.json
+        run: python tools/build_xpi.py --repo "${{ github.repository }}" --tag "${{ steps.meta.outputs.tag }}" --updates-json dist/updates.json
 
       - name: Publish GitHub Release
         env:
@@ -50,26 +44,7 @@ jobs:
           TAG: ${{ steps.meta.outputs.tag }}
         run: |
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" dist/infoal-mcp-ai.xpi site/updates.json --clobber
+            gh release upload "$TAG" dist/infoal-mcp-ai.xpi dist/updates.json --clobber
           else
-            gh release create "$TAG" dist/infoal-mcp-ai.xpi site/updates.json --title "Infoal MCP AI $TAG" --generate-notes
+            gh release create "$TAG" dist/infoal-mcp-ai.xpi dist/updates.json --title "Infoal MCP AI $TAG" --generate-notes
           fi
-
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: site
-
-  deploy-pages:
-    needs: build-and-release
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4

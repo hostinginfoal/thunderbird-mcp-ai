@@ -229,6 +229,16 @@ class InfoalMcpAddonTests(unittest.TestCase):
             self.assertIn(manifest["version"], html_content)
             self.assertIn(xpi_hash, html_content)
 
+            rerender_dir = Path(tmpdir) / "site_from_json"
+            build_xpi.render_site_from_updates_json(
+                site_dir / "updates.json",
+                site_dir=rerender_dir,
+                repo="hostinginfoal/thunderbird-mcp-ai",
+            )
+            self.assertTrue((rerender_dir / "updates.json").is_file())
+            self.assertTrue((rerender_dir / "index.html").is_file())
+            self.assertIn(xpi_hash, (rerender_dir / "index.html").read_text(encoding="utf-8"))
+
         with self.assertRaises(ValueError):
             build_xpi.generate_updates_manifest(manifest, xpi_hash=xpi_hash, tag="v9.9.9")
 

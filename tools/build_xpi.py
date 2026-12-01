@@ -225,13 +225,53 @@ def build_xpi(ext_dir: Path = EXT_DIR, out_xpi: Path = OUT_XPI) -> Path:
     return out_xpi
 
 
+def render_site_from_updates_json(
+    updates_json_path: Path,
+    site_dir: Path,
+    repo: str = DEFAULT_REPO,
+) -> None:
+    updates_data = json.loads(updates_json_path.read_text(encoding="utf-8"))
+    addons = updates_data.get("addons", {})
+    if not addons:
+        raise ValueError(f"El archivo {updates_json_path} no contiene 'addons'.")
+
+    first_addon = next(iter(addons.values()))
+    updates_list = first_addon.get("updates", [])
+    if not updates_list:
+        raise ValueError(f"El archivo {updates_json_path} no contiene entradas en 'updates'.")
+
+    latest = updates_list[0]
+    version = str(latest["version"])
+    raw_hash = str(latest.get("update_hash", ""))
+    xpi_hash = raw_hash.split(":", 1)[1] if ":" in raw_hash else raw_hash
+
+    write_pages_site(
+        site_dir,
+        manifest={"version": version},
+        updates_data=updates_data,
+        xpi_hash=xpi_hash,
+        repo=repo,
+    )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Empaqueta Infoal MCP AI (.xpi) para Thunderbird.")
     parser.add_argument("--repo", default=DEFAULT_REPO, help="Repositorio GitHub (owner/repo)")
     parser.add_argument("--tag", default=None, help="Tag de release (ej. v1.0.4)")
     parser.add_argument("--updates-json", type=Path, default=None, help="Ruta donde guardar updates.json")
+    parser.add_argument("--from-updates-json", type=Path, default=None, help="Genera el sitio Pages desde un updates.json existente")
     parser.add_argument("--site-dir", type=Path, default=None, help="Carpeta para generar updates.json + index.html")
     args = parser.parse_args()
+
+    if args.from_updates_json:
+        target_site = args.site_dir or (ROOT_DIR / "site")
+        render_site_from_updates_json(
+            args.from_updates_json,
+            site_dir=target_site,
+            repo=args.repo,
+        )
+        print(f"[OK] Sitio de GitHub Pages generado desde {args.from_updates_json} en: {target_site}")
+        return
 
     manifest = validate_manifest(EXT_DIR)
     out_xpi = build_xpi(EXT_DIR, OUT_XPI)
